@@ -11,7 +11,7 @@ Deliberately left out:
 - **Featured double-width tile** (Phase 4): with four apps, four equal tiles read better.
 - **Official App Store badges** (Phase 4): the site uses the neon button style instead. Swap in Apple's badge artwork if you prefer it.
 
-Still to do from Phase 9: a social preview image per app, `srcset` for screenshots, and a Lighthouse pass on the live site.
+Update (November 2026): the per-app social preview images, screenshot `srcset`, feature icons, circuit-trace line draw, pointer-reactive EQ bars, scroll-drawn process line and cassette form-success animation are now in too. Still to do: a Lighthouse pass on the live site. The hero subline (Phase 3) was left as is on purpose.
 
 ---
 
