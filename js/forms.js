@@ -2,6 +2,7 @@
   File: js/forms.js
   Description: Submits the contact and feedback forms to Formspree without leaving the page.
   Feedback forms carry a data-app attribute so each message says which app it is about.
+  Android waitlist forms also carry data-form="waitlist".
 */
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -24,7 +25,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const emailAddress = formData.get('email');
 
             // Formspree uses the `_subject` field for the email subject line.
-            if (appName) {
+            if (form.dataset.form === 'waitlist') {
+                formData.append('_subject', `[${appName}] Android waitlist: ${emailAddress}`);
+                formData.append('app', appName);
+                formData.append('list', 'android-waitlist');
+            } else if (appName) {
                 formData.append('_subject', `[${appName}] [${messageType}] from ${emailAddress}`);
                 formData.append('app', appName);
             } else if (formData.get('subject')) {
@@ -42,7 +47,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }).then(function(response) {
                 if (response.ok) {
                     status.classList.add('success');
-                    status.textContent = 'Thanks! Your message has been sent.';
+                    status.textContent = form.dataset.form === 'waitlist'
+                        ? "You're on the list. We'll email you if it comes to Android."
+                        : 'Thanks! Your message has been sent.';
                     form.reset();
                 } else {
                     status.classList.add('error');
