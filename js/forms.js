@@ -47,9 +47,19 @@ document.addEventListener('DOMContentLoaded', function() {
             }).then(function(response) {
                 if (response.ok) {
                     status.classList.add('success');
-                    status.textContent = form.dataset.form === 'waitlist'
+                    // A tiny cassette whose reels spin while the message "plays".
+                    status.innerHTML =
+                        '<svg class="cassette" viewBox="0 0 48 32" aria-hidden="true">' +
+                        '<rect x="1.5" y="1.5" width="45" height="29" rx="4"/>' +
+                        '<rect x="9" y="7.5" width="30" height="12" rx="6"/>' +
+                        '<g class="reel"><circle cx="15" cy="13.5" r="3.5"/><path d="M15 10v7M11.5 13.5h7"/></g>' +
+                        '<g class="reel"><circle cx="33" cy="13.5" r="3.5"/><path d="M33 10v7M29.5 13.5h7"/></g>' +
+                        '<path d="M12 30.5l3-5h18l3 5"/></svg>';
+                    const message = document.createElement('span');
+                    message.textContent = form.dataset.form === 'waitlist'
                         ? "You're on the list. We'll email you if it comes to Android."
                         : 'Thanks! Your message has been sent.';
+                    status.appendChild(message);
                     form.reset();
                 } else {
                     status.classList.add('error');

@@ -183,6 +183,26 @@
         }).observe(scene);
     });
 
+    // MARK: - Equaliser reacts to the pointer (mouse only)
+
+    const eq = document.querySelector('.eq');
+    const heroContent = document.querySelector('.hero-content');
+    const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (eq && heroContent) {
+        const bars = Array.from(eq.children);
+        heroContent.addEventListener('pointermove', function(event) {
+            if (!finePointerQuery.matches || reduceMotion.matches) return;
+            bars.forEach(function(bar) {
+                const rect = bar.getBoundingClientRect();
+                const distance = Math.abs(event.clientX - (rect.left + rect.width / 2));
+                bar.style.setProperty('--boost', Math.max(0, 1 - distance / 140).toFixed(2));
+            });
+        });
+        heroContent.addEventListener('pointerleave', function() {
+            bars.forEach(function(bar) { bar.style.setProperty('--boost', '0'); });
+        });
+    }
+
     // MARK: - App tile tilt (mouse only)
 
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -249,7 +269,9 @@
         const show = function(index) {
             current = (index + shots.length) % shots.length;
             const source = shots[current].querySelector('img');
-            img.src = source.currentSrc || source.src;
+            // Show the largest size from srcset: the lightbox is much bigger than the thumbnail.
+            const srcset = source.getAttribute('srcset');
+            img.src = srcset ? srcset.split(',').pop().trim().split(' ')[0] : source.src;
             img.alt = source.alt;
         };
 
