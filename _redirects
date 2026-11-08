@@ -1,0 +1,10 @@
+# Netlify publishes the whole repo, so hide the files that aren't part of the site.
+# "404!" serves the custom 404 page even though the file exists.
+/README.md     /404.html  404!
+/docs/*        /404.html  404!
+/scripts/*     /404.html  404!
+/partials/*    /404.html  404!
+/templates/*   /404.html  404!
+/design/*      /404.html  404!
+/.gitignore    /404.html  404!
+/_redirects    /404.html  404!
