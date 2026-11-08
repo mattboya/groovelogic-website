@@ -126,12 +126,32 @@
             </div>
         </section>
 
-        <section id="feedback" class="section section-alt">
-            <div class="container narrow">
-                <header class="section-head reveal">
-                    <h2 class="section-title">Feedback &amp; Feature Requests</h2>
-                    <p class="section-lede">Want to request a feature or provide feedback? Contact us!</p>
-                </header>
+        <section id="support" class="section section-alt">
+            <div class="container contact-grid">
+                <div class="support-intro reveal">
+                    <p class="eyebrow">Support</p>
+                    <h2 class="section-title">Help &amp; Feedback</h2>
+                    <p class="section-lede">Stuck, found a bug, or have an idea for Dungeon Soundboard? Start with the answers below, or send a message.</p>
+                    <div class="faq">
+                        <details>
+                            <summary>How does the Spotify music work?</summary>
+                            <p>Ambient music plays from Spotify, so you connect your Spotify account in the app to use it. Your own sound effects are uploaded to your soundboards.</p>
+                        </details>
+                        <details>
+                            <summary>Why do I need an account?</summary>
+                            <p>Your account keeps your custom soundboards and audio files stored safely, so they're there when you need them.</p>
+                        </details>
+                        <details>
+                            <summary>Can I turn off personalized ads?</summary>
+                            <p>Yes. Ads are served by Google AdMob, and you can limit ad tracking in your iPhone's Settings under Privacy &amp; Security, then Tracking.</p>
+                        </details>
+                        <details>
+                            <summary>How do I delete my account and data?</summary>
+                            <p>Send a message below asking for deletion. More in the <a href="dungeon-soundboard-privacy.html">privacy policy</a>.</p>
+                        </details>
+                    </div>
+                    <p class="support-email">Prefer email? <a href="mailto:matt@groovelogic.io?subject=Dungeon%20Soundboard%20support" class="contact-email">matt@groovelogic.io</a></p>
+                </div>
                 <form id="feedback-form" data-app="Dungeon Soundboard" action="https://formspree.io/f/xpwjojyr" method="POST" class="contact-form reveal">
                     <div class="field field-select">
                         <select id="fb-type" name="type" required>
@@ -151,7 +171,12 @@
                         <textarea id="fb-message" name="message" rows="5" placeholder=" " required></textarea>
                         <label for="fb-message">Your Message</label>
                     </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="fb-website">Leave this empty</label>
+                        <input id="fb-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
                     <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    <p class="form-note">Your email is only used to reply to you. See the <a href="privacy.html">website privacy policy</a>.</p>
                 </form>
             </div>
         </section>
@@ -183,6 +208,9 @@
                     <li><a href="dj-bpm-assistant-privacy.html">DJ BPM Assistant Privacy</a></li>
                     <li><a href="dj-bpm-assistant-terms.html">DJ BPM Assistant Terms</a></li>
                     <li><a href="wakemate-privacy.html">WakeMate Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer">Jsonify Playlist Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer">Jsonify Playlist Terms</a></li>
+                    <li><a href="privacy.html">Website Privacy</a></li>
                 </ul>
             </nav>
         </div>

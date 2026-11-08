@@ -146,12 +146,32 @@
             </div>
         </section>
 
-        <section id="feedback" class="section section-alt">
-            <div class="container narrow">
-                <header class="section-head reveal">
-                    <h2 class="section-title">Feedback &amp; Feature Requests</h2>
-                    <p class="section-lede">Want to request a feature or provide feedback? Contact us!</p>
-                </header>
+        <section id="support" class="section section-alt">
+            <div class="container contact-grid">
+                <div class="support-intro reveal">
+                    <p class="eyebrow">Support</p>
+                    <h2 class="section-title">Help &amp; Feedback</h2>
+                    <p class="section-lede">Stuck, found a bug, or have an idea for WakeMate? Start with the answers below, or send a message.</p>
+                    <div class="faq">
+                        <details>
+                            <summary>An alarm didn't ring. What should I check?</summary>
+                            <p>WakeMate delivers alarms with push notifications, so first make sure notifications are allowed for WakeMate in iOS Settings. Then check that the person who set the alarm has permission to set alarms for you: you control that per friend.</p>
+                        </details>
+                        <details>
+                            <summary>How do I add a friend?</summary>
+                            <p>Scan their QR code, or enter their friend code.</p>
+                        </details>
+                        <details>
+                            <summary>How do I change or cancel my Duo or Family plan?</summary>
+                            <p>Subscriptions are billed by Apple. On your iPhone, open Settings, tap your name, then Subscriptions. Refund requests also go through Apple at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+                        </details>
+                        <details>
+                            <summary>How do I delete my account?</summary>
+                            <p>Deleting your account removes your profile, alarms and friendships from our servers. If you need a hand, send a message below. More in the <a href="wakemate-privacy.html">privacy policy</a>.</p>
+                        </details>
+                    </div>
+                    <p class="support-email">Prefer email? <a href="mailto:matt@groovelogic.io?subject=WakeMate%20support" class="contact-email">matt@groovelogic.io</a></p>
+                </div>
                 <form id="feedback-form" data-app="WakeMate" action="https://formspree.io/f/xpwjojyr" method="POST" class="contact-form reveal">
                     <div class="field field-select">
                         <select id="fb-type" name="type" required>
@@ -171,7 +191,12 @@
                         <textarea id="fb-message" name="message" rows="5" placeholder=" " required></textarea>
                         <label for="fb-message">Your Message</label>
                     </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="fb-website">Leave this empty</label>
+                        <input id="fb-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
                     <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    <p class="form-note">Your email is only used to reply to you. See the <a href="privacy.html">website privacy policy</a>.</p>
                 </form>
             </div>
         </section>
@@ -203,6 +228,9 @@
                     <li><a href="dj-bpm-assistant-privacy.html">DJ BPM Assistant Privacy</a></li>
                     <li><a href="dj-bpm-assistant-terms.html">DJ BPM Assistant Terms</a></li>
                     <li><a href="wakemate-privacy.html">WakeMate Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer">Jsonify Playlist Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer">Jsonify Playlist Terms</a></li>
+                    <li><a href="privacy.html">Website Privacy</a></li>
                 </ul>
             </nav>
         </div>

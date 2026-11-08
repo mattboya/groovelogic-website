@@ -57,6 +57,8 @@
                     <p class="app-tagline">Extract Spotify playlist metadata directly into a perfectly formatted JSON array.</p>
                     <div class="app-actions">
                             <a href="https://jsonify-playlist.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Web App</a>
+                            <a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Privacy Policy</a>
+                            <a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Terms of Service</a>
                     </div>
                 </div>
                 <div class="app-hero-visual" aria-hidden="true">
@@ -117,12 +119,32 @@
             </div>
         </section>
 
-        <section id="feedback" class="section section-alt">
-            <div class="container narrow">
-                <header class="section-head reveal">
-                    <h2 class="section-title">Feedback &amp; Feature Requests</h2>
-                    <p class="section-lede">Want to request a feature or provide feedback? Contact us!</p>
-                </header>
+        <section id="support" class="section section-alt">
+            <div class="container contact-grid">
+                <div class="support-intro reveal">
+                    <p class="eyebrow">Support</p>
+                    <h2 class="section-title">Help &amp; Feedback</h2>
+                    <p class="section-lede">Stuck, found a bug, or have an idea for Jsonify Playlist? Start with the answers below, or send a message.</p>
+                    <div class="faq">
+                        <details>
+                            <summary>How do credits work?</summary>
+                            <p>Previewing a playlist is free, and each exported track uses a credit. Current plans and credit packs are on the <a href="https://jsonify-playlist.com/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>
+                        </details>
+                        <details>
+                            <summary>How do I disconnect Spotify or Google Drive?</summary>
+                            <p>Both can be disconnected in Jsonify Playlist's Settings.</p>
+                        </details>
+                        <details>
+                            <summary>Can I get a refund on credits?</summary>
+                            <p>Credit purchases are final. See the <a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer">terms of service</a> for details.</p>
+                        </details>
+                        <details>
+                            <summary>How do I delete my account?</summary>
+                            <p>Send a message below. Account data is deleted within 30 days, as described in the <a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+                        </details>
+                    </div>
+                    <p class="support-email">Prefer email? <a href="mailto:matt@groovelogic.io?subject=Jsonify%20Playlist%20support" class="contact-email">matt@groovelogic.io</a></p>
+                </div>
                 <form id="feedback-form" data-app="Jsonify Playlist" action="https://formspree.io/f/xpwjojyr" method="POST" class="contact-form reveal">
                     <div class="field field-select">
                         <select id="fb-type" name="type" required>
@@ -142,7 +164,12 @@
                         <textarea id="fb-message" name="message" rows="5" placeholder=" " required></textarea>
                         <label for="fb-message">Your Message</label>
                     </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="fb-website">Leave this empty</label>
+                        <input id="fb-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
                     <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    <p class="form-note">Your email is only used to reply to you. See the <a href="privacy.html">website privacy policy</a>.</p>
                 </form>
             </div>
         </section>
@@ -174,6 +201,9 @@
                     <li><a href="dj-bpm-assistant-privacy.html">DJ BPM Assistant Privacy</a></li>
                     <li><a href="dj-bpm-assistant-terms.html">DJ BPM Assistant Terms</a></li>
                     <li><a href="wakemate-privacy.html">WakeMate Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer">Jsonify Playlist Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer">Jsonify Playlist Terms</a></li>
+                    <li><a href="privacy.html">Website Privacy</a></li>
                 </ul>
             </nav>
         </div>

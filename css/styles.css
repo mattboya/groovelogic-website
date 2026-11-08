@@ -152,6 +152,11 @@ main {
     padding-top: 0;
 }
 
+/* The skip link focuses <main>; no ring needed on the whole page */
+main:focus {
+    outline: none;
+}
+
 /* Keep anchored sections from hiding under the fixed header */
 section[id] {
     scroll-margin-top: var(--header-height);
@@ -959,8 +964,96 @@ select:focus-visible {
 }
 
 .contact-intro .section-title,
-.contact-intro .section-lede {
+.contact-intro .section-lede,
+.support-intro .section-title,
+.support-intro .section-lede {
     text-align: left;
+}
+
+/* Support FAQ on app pages */
+.faq {
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.faq details {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq summary {
+    position: relative;
+    padding: var(--space-4) var(--space-7) var(--space-4) 0;
+    color: var(--color-text);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    transition: color var(--dur) var(--ease);
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Plus sign that turns into a minus when open */
+.faq summary::before,
+.faq summary::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent, var(--color-pink));
+    transition: transform var(--dur) var(--ease);
+}
+
+.faq summary::after {
+    transform: rotate(90deg);
+}
+
+.faq details[open] summary::after {
+    transform: rotate(0deg);
+}
+
+.faq summary:hover {
+    color: var(--accent, var(--color-cyan));
+}
+
+.faq details p {
+    padding-bottom: var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.faq details a,
+.form-note a {
+    color: var(--color-cyan);
+    text-underline-offset: 3px;
+}
+
+.support-email {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+}
+
+.support-email .contact-email {
+    margin-top: 0;
+}
+
+/* Spam trap: hidden from people, filled in by bots */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-note {
+    margin-top: var(--space-3);
+    color: var(--color-text-subtle);
+    font-size: var(--step--1);
+    text-align: center;
 }
 
 .contact-email {
@@ -986,11 +1079,6 @@ select:focus-visible {
     border-radius: var(--radius-lg);
     background: rgba(7, 4, 13, 0.6);
     box-shadow: var(--shadow-card);
-}
-
-#feedback .contact-form {
-    max-width: 680px;
-    margin: 0 auto;
 }
 
 /* Floating-label fields: the label sits in the box, then floats up on focus/fill */

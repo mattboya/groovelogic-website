@@ -147,12 +147,28 @@
             </div>
         </section>
 
-        <section id="feedback" class="section section-alt">
-            <div class="container narrow">
-                <header class="section-head reveal">
-                    <h2 class="section-title">Feedback &amp; Feature Requests</h2>
-                    <p class="section-lede">Want to request a feature or provide feedback? Contact us!</p>
-                </header>
+        <section id="support" class="section section-alt">
+            <div class="container contact-grid">
+                <div class="support-intro reveal">
+                    <p class="eyebrow">Support</p>
+                    <h2 class="section-title">Help &amp; Feedback</h2>
+                    <p class="section-lede">Stuck, found a bug, or have an idea for DJ BPM Assistant? Start with the answers below, or send a message.</p>
+                    <div class="faq">
+                        <details>
+                            <summary>Do I need an internet connection?</summary>
+                            <p>No. Every tool in DJ BPM Assistant works offline.</p>
+                        </details>
+                        <details>
+                            <summary>Does the app collect any of my data?</summary>
+                            <p>No. There are no accounts, and the app doesn't send anything to our servers. Details are in the <a href="dj-bpm-assistant-privacy.html">privacy policy</a>.</p>
+                        </details>
+                        <details>
+                            <summary>How do refunds for Pro work?</summary>
+                            <p>Pro is a one-time purchase processed by Apple, so refunds are handled by Apple at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+                        </details>
+                    </div>
+                    <p class="support-email">Prefer email? <a href="mailto:matt@groovelogic.io?subject=DJ%20BPM%20Assistant%20support" class="contact-email">matt@groovelogic.io</a></p>
+                </div>
                 <form id="feedback-form" data-app="DJ BPM Assistant" action="https://formspree.io/f/xpwjojyr" method="POST" class="contact-form reveal">
                     <div class="field field-select">
                         <select id="fb-type" name="type" required>
@@ -172,7 +188,12 @@
                         <textarea id="fb-message" name="message" rows="5" placeholder=" " required></textarea>
                         <label for="fb-message">Your Message</label>
                     </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="fb-website">Leave this empty</label>
+                        <input id="fb-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
                     <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    <p class="form-note">Your email is only used to reply to you. See the <a href="privacy.html">website privacy policy</a>.</p>
                 </form>
             </div>
         </section>
@@ -204,6 +225,9 @@
                     <li><a href="dj-bpm-assistant-privacy.html">DJ BPM Assistant Privacy</a></li>
                     <li><a href="dj-bpm-assistant-terms.html">DJ BPM Assistant Terms</a></li>
                     <li><a href="wakemate-privacy.html">WakeMate Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/privacy" target="_blank" rel="noopener noreferrer">Jsonify Playlist Privacy</a></li>
+                    <li><a href="https://jsonify-playlist.com/terms" target="_blank" rel="noopener noreferrer">Jsonify Playlist Terms</a></li>
+                    <li><a href="privacy.html">Website Privacy</a></li>
                 </ul>
             </nav>
         </div>

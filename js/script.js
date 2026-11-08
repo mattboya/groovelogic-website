@@ -23,6 +23,21 @@
         el.textContent = new Date().getFullYear();
     });
 
+    // MARK: - Skip link
+    // Move focus straight to <main>. Needed on the 404 page, where <base href="/">
+    // would otherwise send "#main" to the homepage.
+
+    document.querySelectorAll('.skip-link').forEach(function(link) {
+        link.addEventListener('click', function(event) {
+            const main = document.getElementById('main');
+            if (!main) return;
+            event.preventDefault();
+            main.tabIndex = -1;
+            main.focus();
+            main.scrollIntoView();
+        });
+    });
+
     // MARK: - Header: glass background once the page scrolls
 
     if (header) {
