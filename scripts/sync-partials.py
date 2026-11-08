@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PARTIALS = ["header", "footer"]
+PARTIALS = ["header", "footer", "analytics"]
 
 
 def main():

@@ -23,6 +23,26 @@
         el.textContent = new Date().getFullYear();
     });
 
+    // MARK: - App Store campaign links
+    // Paste your provider token from App Store Connect (Apps > App Analytics > Acquisition >
+    // Campaigns > Generate Campaign Link: it's the "pt" value). Every App Store button then
+    // gets tagged like ct=site-wakemate-hero, so App Analytics shows installs from this site.
+    // While it's empty, links stay untagged.
+
+    const APP_STORE_PROVIDER_TOKEN = '';
+
+    if (APP_STORE_PROVIDER_TOKEN) {
+        const pageName = location.pathname.split('/').pop().replace(/\.html$/, '') || 'home';
+        document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function(link) {
+            const url = new URL(link.href);
+            const placement = link.closest('.mobile-cta') ? 'sticky' : 'hero';
+            url.searchParams.set('pt', APP_STORE_PROVIDER_TOKEN);
+            url.searchParams.set('ct', ('site-' + pageName + '-' + placement).slice(0, 40));
+            url.searchParams.set('mt', '8');
+            link.href = url.toString();
+        });
+    }
+
     // MARK: - Skip link
     // Move focus straight to <main>. Needed on the 404 page, where <base href="/">
     // would otherwise send "#main" to the homepage.
