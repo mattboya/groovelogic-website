@@ -29,7 +29,7 @@
     // gets tagged like ct=site-wakemate-hero, so App Analytics shows installs from this site.
     // While it's empty, links stay untagged.
 
-    const APP_STORE_PROVIDER_TOKEN = '';
+    const APP_STORE_PROVIDER_TOKEN = '128093822';
 
     if (APP_STORE_PROVIDER_TOKEN) {
         const pageName = location.pathname.split('/').pop().replace(/\.html$/, '') || 'home';

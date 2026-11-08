@@ -42,9 +42,9 @@ Use `--web <url>` instead of `--app-store` for a web app. The script creates the
 
 ## Settings that need your accounts
 
-- **Cloudflare Web Analytics:** paste the site token into `partials/analytics.html`, uncomment the script and run the sync script.
-- **App Store campaign links:** paste your App Store Connect provider token into `APP_STORE_PROVIDER_TOKEN` in `js/script.js`.
-- **Android waitlist:** the waitlist forms post to the Formspree form whose ID replaces `WAITLIST_FORM_ID`.
+- **Cloudflare Web Analytics:** the site token is in `partials/analytics.html`; after changing it, run the sync script.
+- **App Store campaign links:** your App Store Connect provider token is in `APP_STORE_PROVIDER_TOKEN` in `js/script.js`.
+- **Android waitlist:** the waitlist forms post to Formspree form `xnppywzb`.
 - **Support URLs:** in App Store Connect, set each app's Support URL to `https://groovelogic.io/<app>#support`.
 
 ## Previewing locally
