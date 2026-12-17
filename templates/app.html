@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- TODO: retitle (and match og:title) as "{{name}} - <what it is> for <platform>", about 60 characters, e.g. "DJ BPM Assistant - BPM Calculator and Mix Planner for iPhone".
+         Rewrite the description (and og:description and the JSON-LD description) to about 150 characters: who it is for, what it does, and what is free. -->
     <title>{{name}} - Groove Logic</title>
     <meta name="description" content="{{meta_description}}">
 {{smart_banner}}    <meta name="theme-color" content="#07040d">
@@ -41,6 +43,7 @@
                     <h1>{{name}}</h1>
                     <p class="app-tagline">{{tagline}}</p>
                     <div class="app-actions">
+                            <!-- The live app pages label this "Download free on the App Store" when the download is free. The label comes from cta_label in scripts/new-app.py. -->
                             <a href="{{cta_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{{cta_label}}</a>
                             <a href="{{slug}}-privacy.html" class="btn btn-ghost">Privacy Policy</a>
                     </div>
@@ -57,8 +60,10 @@
         <section id="app-detail" class="section">
             <div class="container">
                 <div class="app-overview reveal">
-                    <h2>Description</h2>
+                    <!-- TODO: replace this heading with the app's main benefit in a few words, e.g. "The Math Behind the Mix". -->
+                    <h2>TODO: The main benefit</h2>
                     <p>{{description}}</p>
+                    <!-- TODO: add a second paragraph saying what is free and what is paid (one-time purchase or subscription). Only state what the app really does. -->
                 </div>
                 <h2 class="block-title reveal">Key Features</h2>
                 <ul class="feature-grid">
