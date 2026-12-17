@@ -256,10 +256,15 @@
     if (shots.length && typeof HTMLDialogElement === 'function') {
         const dialog = document.createElement('dialog');
         dialog.className = 'lightbox';
+        dialog.id = 'lightbox';
         dialog.setAttribute('aria-label', 'Screenshot viewer');
+        // The close button closes the dialog with a built-in invoker command; the
+        // click listener below covers browsers that don't have commands yet.
+        // closedby="any" doesn't fit: the dialog fills the screen, so the dark area
+        // around the image is the dialog itself, not a backdrop the browser would close on.
         dialog.innerHTML =
             '<img alt="">' +
-            '<button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>' +
+            '<button type="button" class="lightbox-btn lightbox-close" commandfor="lightbox" command="close" aria-label="Close">&times;</button>' +
             '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">&larr;</button>' +
             '<button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">&rarr;</button>';
         document.body.appendChild(dialog);
@@ -282,7 +287,9 @@
             });
         });
 
-        dialog.querySelector('.lightbox-close').addEventListener('click', function() { dialog.close(); });
+        if (!('commandForElement' in HTMLButtonElement.prototype)) {
+            dialog.querySelector('.lightbox-close').addEventListener('click', function() { dialog.close(); });
+        }
         dialog.querySelector('.lightbox-prev').addEventListener('click', function() { show(current - 1); });
         dialog.querySelector('.lightbox-next').addEventListener('click', function() { show(current + 1); });
         dialog.addEventListener('click', function(event) {

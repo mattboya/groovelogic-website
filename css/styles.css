@@ -2154,9 +2154,17 @@ select:focus-visible {
         transform: none;
     }
 
-    .js .menu-open .nav-menu li:nth-child(2) { transition-delay: 50ms; }
-    .js .menu-open .nav-menu li:nth-child(3) { transition-delay: 100ms; }
-    .js .menu-open .nav-menu li:nth-child(4) { transition-delay: 150ms; }
+    /* Stagger the menu items 50ms apart. sibling-index() counts any number of
+       items; the :nth-child rules are the fallback for browsers without it. */
+    @supports (transition-delay: calc(sibling-index() * 1ms)) {
+        .js .menu-open .nav-menu li { transition-delay: calc((sibling-index() - 1) * 50ms); }
+    }
+
+    @supports not (transition-delay: calc(sibling-index() * 1ms)) {
+        .js .menu-open .nav-menu li:nth-child(2) { transition-delay: 50ms; }
+        .js .menu-open .nav-menu li:nth-child(3) { transition-delay: 100ms; }
+        .js .menu-open .nav-menu li:nth-child(4) { transition-delay: 150ms; }
+    }
 
     .js .nav-menu a {
         font-family: var(--font-display);
